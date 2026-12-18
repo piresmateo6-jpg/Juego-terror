@@ -4,6 +4,8 @@ Juego de terror para celular ambientado en un kiosco 24 horas de Buenos Aires, c
 
 Ver el [documento de diseño](docs/diseno.md).
 
+![Capturas del juego](docs/capturas.png)
+
 ## Qué hay hasta ahora (versión 0.1)
 
 - Proyecto de **Godot 4.7** en vertical, listo para exportar a Android y iPhone.
