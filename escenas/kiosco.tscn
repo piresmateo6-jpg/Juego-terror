@@ -1,9 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/kiosco.gd" id="1_m85c5"]
-[ext_resource type="Shader" path="res://shaders/vhs.gdshader" id="2_jmadu"]
+[ext_resource type="Script" path="res://scripts/kiosco.gd" id="1_jypy0"]
+[ext_resource type="Shader" path="res://shaders/vhs.gdshader" id="2_c7xso"]
+[ext_resource type="Texture2D" path="res://texturas/piso.png" id="3_x7n5a"]
+[ext_resource type="Texture2D" path="res://texturas/pared.png" id="4_g3u8p"]
+[ext_resource type="Texture2D" path="res://texturas/azulejo.png" id="5_yk72j"]
+[ext_resource type="Texture2D" path="res://texturas/madera.png" id="6_vmklr"]
+[ext_resource type="Texture2D" path="res://texturas/metal.png" id="7_2vvms"]
+[ext_resource type="Texture2D" path="res://texturas/vereda.png" id="8_ufvdx"]
+[ext_resource type="Texture2D" path="res://texturas/asfalto.png" id="9_tbujt"]
+[ext_resource type="Script" path="res://scripts/personaje.gd" id="10_7fnr4"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d1l6w"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ul2ny"]
 content_margin_left = 12.0
 content_margin_top = 12.0
 content_margin_right = 12.0
@@ -19,9 +27,9 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wnale"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i88yb"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l5tjx"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_73m1o"]
 content_margin_left = 12.0
 content_margin_top = 12.0
 content_margin_right = 12.0
@@ -37,7 +45,7 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q4rg1"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fcow8"]
 content_margin_left = 12.0
 content_margin_top = 12.0
 content_margin_right = 12.0
@@ -53,7 +61,7 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vhfx8"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04uwh"]
 content_margin_left = 12.0
 content_margin_top = 12.0
 content_margin_right = 12.0
@@ -69,7 +77,7 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ev2l8"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_44y22"]
 content_margin_left = 18.0
 content_margin_top = 18.0
 content_margin_right = 18.0
@@ -85,20 +93,20 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="Theme" id="Theme_jypy0"]
+[sub_resource type="Theme" id="Theme_pogor"]
 default_font_size = 30
 Button/colors/font_color = Color(0.95, 0.92, 0.85, 1)
 Button/colors/font_disabled_color = Color(0.4, 0.4, 0.4, 1)
-Button/styles/disabled = SubResource("StyleBoxFlat_d1l6w")
-Button/styles/focus = SubResource("StyleBoxEmpty_wnale")
-Button/styles/hover = SubResource("StyleBoxFlat_l5tjx")
-Button/styles/normal = SubResource("StyleBoxFlat_q4rg1")
-Button/styles/pressed = SubResource("StyleBoxFlat_vhfx8")
+Button/styles/disabled = SubResource("StyleBoxFlat_ul2ny")
+Button/styles/focus = SubResource("StyleBoxEmpty_i88yb")
+Button/styles/hover = SubResource("StyleBoxFlat_73m1o")
+Button/styles/normal = SubResource("StyleBoxFlat_fcow8")
+Button/styles/pressed = SubResource("StyleBoxFlat_04uwh")
 Label/colors/font_color = Color(0.95, 0.92, 0.85, 1)
-PanelContainer/styles/panel = SubResource("StyleBoxFlat_ev2l8")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_44y22")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_c7xso"]
-shader = ExtResource("2_jmadu")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_psa1h"]
+shader = ExtResource("2_c7xso")
 shader_parameter/intensidad = null
 shader_parameter/corrimiento_color = null
 shader_parameter/lineas = null
@@ -106,101 +114,117 @@ shader_parameter/ruido = null
 shader_parameter/vineta = null
 shader_parameter/interferencia = null
 
-[sub_resource type="Environment" id="Environment_x7n5a"]
+[sub_resource type="Environment" id="Environment_sf8ot"]
 background_mode = 1
 background_color = Color(0.02, 0.02, 0.05, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.25, 0.25, 0.35, 1)
 ambient_light_energy = 0.35
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
 fog_enabled = true
 fog_light_color = Color(0.03, 0.03, 0.06, 1)
-fog_density = 0.06
+fog_density = 0.035
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g3u8p"]
-albedo_color = Color(0.25, 0.22, 0.2, 1)
-roughness = 0.9
-texture_filter = 0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xj0h3"]
+albedo_texture = ExtResource("3_x7n5a")
+roughness = 0.85
+uv1_triplanar = true
+uv1_world_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_yk72j"]
+[sub_resource type="BoxMesh" id="BoxMesh_koybu"]
 size = Vector3(3, 0.05, 3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vmklr"]
-albedo_color = Color(0.4, 0.4, 0.38, 1)
-roughness = 0.9
-texture_filter = 0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rvju4"]
+albedo_color = Color(0.55, 0.55, 0.55, 1)
+albedo_texture = ExtResource("4_g3u8p")
+roughness = 0.85
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_2vvms"]
+[sub_resource type="BoxMesh" id="BoxMesh_52ewq"]
 size = Vector3(3, 0.05, 3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ufvdx"]
-albedo_color = Color(0.55, 0.5, 0.38, 1)
-roughness = 0.9
-texture_filter = 0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uxall"]
+albedo_texture = ExtResource("4_g3u8p")
+roughness = 0.85
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_tbujt"]
+[sub_resource type="BoxMesh" id="BoxMesh_c1mhi"]
 size = Vector3(0.1, 2.6, 3)
 
-[sub_resource type="BoxMesh" id="BoxMesh_7fnr4"]
+[sub_resource type="BoxMesh" id="BoxMesh_e4ppk"]
 size = Vector3(0.1, 2.6, 3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ul2ny"]
-albedo_color = Color(0.3, 0.38, 0.36, 1)
-roughness = 0.9
-texture_filter = 0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6vg7u"]
+albedo_texture = ExtResource("5_yk72j")
+roughness = 0.85
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_i88yb"]
+[sub_resource type="BoxMesh" id="BoxMesh_r3gdt"]
 size = Vector3(3.2, 1, 0.1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_73m1o"]
+[sub_resource type="BoxMesh" id="BoxMesh_if1la"]
 size = Vector3(3.2, 0.8, 0.1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_fcow8"]
+[sub_resource type="BoxMesh" id="BoxMesh_evbs6"]
 size = Vector3(1.05, 0.8, 0.1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_04uwh"]
+[sub_resource type="BoxMesh" id="BoxMesh_nkvxd"]
 size = Vector3(1.05, 0.8, 0.1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_44y22"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gkctp"]
 albedo_color = Color(0.15, 0.15, 0.17, 1)
 metallic = 0.6
 roughness = 0.5
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_pogor"]
+[sub_resource type="BoxMesh" id="BoxMesh_477x6"]
 size = Vector3(1.2, 0.05, 0.14)
 
-[sub_resource type="BoxMesh" id="BoxMesh_psa1h"]
+[sub_resource type="BoxMesh" id="BoxMesh_w2pgk"]
 size = Vector3(0.05, 0.85, 0.14)
 
-[sub_resource type="BoxMesh" id="BoxMesh_sf8ot"]
+[sub_resource type="BoxMesh" id="BoxMesh_ljynk"]
 size = Vector3(0.05, 0.85, 0.14)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xj0h3"]
-albedo_color = Color(0.35, 0.22, 0.14, 1)
-roughness = 0.9
-texture_filter = 0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0fahl"]
+albedo_texture = ExtResource("6_vmklr")
+roughness = 0.5
+uv1_scale = Vector3(1.2, 1.2, 1.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_koybu"]
+[sub_resource type="BoxMesh" id="BoxMesh_brnfo"]
 size = Vector3(3, 0.06, 0.6)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rvju4"]
-albedo_color = Color(0.28, 0.18, 0.12, 1)
-roughness = 0.9
-texture_filter = 0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nwpph"]
+albedo_color = Color(0.75, 0.7, 0.7, 1)
+albedo_texture = ExtResource("6_vmklr")
+roughness = 0.85
+uv1_triplanar = true
+uv1_world_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_52ewq"]
+[sub_resource type="BoxMesh" id="BoxMesh_6syti"]
 size = Vector3(3, 0.95, 0.05)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uxall"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vayq1"]
 albedo_color = Color(0.2, 0.2, 0.22, 1)
 metallic = 0.4
 roughness = 0.5
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_c1mhi"]
+[sub_resource type="BoxMesh" id="BoxMesh_v32e8"]
 size = Vector3(0.35, 0.22, 0.3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e4ppk"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4mea"]
 albedo_color = Color(0.2, 1, 0.4, 1)
 roughness = 0.9
 emission_enabled = true
@@ -208,305 +232,307 @@ emission = Color(0.2, 1, 0.4, 1)
 emission_energy_multiplier = 2.0
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_6vg7u"]
+[sub_resource type="BoxMesh" id="BoxMesh_cecfi"]
 size = Vector3(0.2, 0.06, 0.02)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r3gdt"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lp8h3"]
 albedo_color = Color(0.45, 0.12, 0.1, 1)
 roughness = 0.9
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_if1la"]
+[sub_resource type="BoxMesh" id="BoxMesh_8xaof"]
 size = Vector3(0.28, 0.03, 0.36)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_evbs6"]
-albedo_color = Color(0.6, 0.1, 0.1, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_nkvxd"]
-size = Vector3(0.11, 0.05, 0.11)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gkctp"]
-albedo_color = Color(0.1, 0.3, 0.6, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_477x6"]
-size = Vector3(0.11, 0.05, 0.11)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w2pgk"]
-albedo_color = Color(0.8, 0.7, 0.1, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_ljynk"]
-size = Vector3(0.11, 0.05, 0.11)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0fahl"]
-albedo_color = Color(0.15, 0.5, 0.2, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_brnfo"]
-size = Vector3(0.11, 0.05, 0.11)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nwpph"]
-albedo_color = Color(0.5, 0.25, 0.1, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_6syti"]
-size = Vector3(0.11, 0.05, 0.11)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vayq1"]
-albedo_color = Color(0.9, 0.9, 0.85, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_v32e8"]
-size = Vector3(0.11, 0.05, 0.11)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4mea"]
-albedo_color = Color(0.4, 0.3, 0.2, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_cecfi"]
-size = Vector3(0.35, 0.03, 1.8)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lp8h3"]
-albedo_color = Color(0.6, 0.1, 0.1, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_8xaof"]
-size = Vector3(0.12, 0.12, 0.13)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ippe3"]
-albedo_color = Color(0.1, 0.3, 0.6, 1)
+albedo_color = Color(0.6, 0.1, 0.1, 1)
 roughness = 0.9
 texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_i3ajr"]
-size = Vector3(0.12, 0.18, 0.13)
+size = Vector3(0.11, 0.05, 0.11)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5hads"]
-albedo_color = Color(0.8, 0.7, 0.1, 1)
+albedo_color = Color(0.1, 0.3, 0.6, 1)
 roughness = 0.9
 texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_xmpjv"]
-size = Vector3(0.12, 0.24, 0.13)
+size = Vector3(0.11, 0.05, 0.11)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hdw84"]
-albedo_color = Color(0.15, 0.5, 0.2, 1)
+albedo_color = Color(0.8, 0.7, 0.1, 1)
 roughness = 0.9
 texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_8dmdo"]
-size = Vector3(0.12, 0.15, 0.13)
+size = Vector3(0.11, 0.05, 0.11)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_byi3e"]
-albedo_color = Color(0.5, 0.25, 0.1, 1)
+albedo_color = Color(0.15, 0.5, 0.2, 1)
 roughness = 0.9
 texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_xjaij"]
-size = Vector3(0.12, 0.21, 0.13)
+size = Vector3(0.11, 0.05, 0.11)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m0nce"]
-albedo_color = Color(0.9, 0.9, 0.85, 1)
+albedo_color = Color(0.5, 0.25, 0.1, 1)
 roughness = 0.9
 texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_g4uvx"]
-size = Vector3(0.12, 0.12, 0.13)
+size = Vector3(0.11, 0.05, 0.11)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hsgm3"]
-albedo_color = Color(0.6, 0.1, 0.1, 1)
+albedo_color = Color(0.9, 0.9, 0.85, 1)
 roughness = 0.9
 texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_sxfl1"]
-size = Vector3(0.12, 0.18, 0.13)
+size = Vector3(0.11, 0.05, 0.11)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7hfhg"]
-albedo_color = Color(0.1, 0.3, 0.6, 1)
-roughness = 0.9
-texture_filter = 0
+albedo_texture = ExtResource("6_vmklr")
+roughness = 0.85
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_y17a5"]
-size = Vector3(0.12, 0.24, 0.13)
+size = Vector3(0.35, 0.03, 1.8)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4mqyj"]
-albedo_color = Color(0.8, 0.7, 0.1, 1)
+albedo_color = Color(0.6, 0.1, 0.1, 1)
 roughness = 0.9
 texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_7vlbi"]
-size = Vector3(0.12, 0.15, 0.13)
-
-[sub_resource type="BoxMesh" id="BoxMesh_p80yv"]
-size = Vector3(0.35, 0.03, 1.8)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dpve5"]
-albedo_color = Color(0.8, 0.7, 0.1, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_axnh4"]
-size = Vector3(0.12, 0.21, 0.13)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fuvjn"]
-albedo_color = Color(0.15, 0.5, 0.2, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_12jom"]
 size = Vector3(0.12, 0.12, 0.13)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d364a"]
-albedo_color = Color(0.5, 0.25, 0.1, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_j70cf"]
-size = Vector3(0.12, 0.18, 0.13)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_unfnw"]
-albedo_color = Color(0.9, 0.9, 0.85, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_m38se"]
-size = Vector3(0.12, 0.24, 0.13)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fwce7"]
-albedo_color = Color(0.6, 0.1, 0.1, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_7fjiq"]
-size = Vector3(0.12, 0.15, 0.13)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iwryk"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p80yv"]
 albedo_color = Color(0.1, 0.3, 0.6, 1)
 roughness = 0.9
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_jpue5"]
-size = Vector3(0.12, 0.21, 0.13)
+[sub_resource type="BoxMesh" id="BoxMesh_dpve5"]
+size = Vector3(0.12, 0.18, 0.13)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ctgp2"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_axnh4"]
 albedo_color = Color(0.8, 0.7, 0.1, 1)
 roughness = 0.9
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_14jfm"]
-size = Vector3(0.12, 0.12, 0.13)
+[sub_resource type="BoxMesh" id="BoxMesh_fuvjn"]
+size = Vector3(0.12, 0.24, 0.13)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0os3b"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12jom"]
 albedo_color = Color(0.15, 0.5, 0.2, 1)
 roughness = 0.9
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_oxs1e"]
+[sub_resource type="BoxMesh" id="BoxMesh_d364a"]
+size = Vector3(0.12, 0.15, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j70cf"]
+albedo_color = Color(0.5, 0.25, 0.1, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_unfnw"]
+size = Vector3(0.12, 0.21, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m38se"]
+albedo_color = Color(0.9, 0.9, 0.85, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_fwce7"]
+size = Vector3(0.12, 0.12, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7fjiq"]
+albedo_color = Color(0.6, 0.1, 0.1, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_iwryk"]
 size = Vector3(0.12, 0.18, 0.13)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpue5"]
+albedo_color = Color(0.1, 0.3, 0.6, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ctgp2"]
+size = Vector3(0.12, 0.24, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_14jfm"]
+albedo_color = Color(0.8, 0.7, 0.1, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_0os3b"]
+size = Vector3(0.12, 0.15, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oxs1e"]
+size = Vector3(0.35, 0.03, 1.8)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kk0x4"]
-albedo_color = Color(0.5, 0.25, 0.1, 1)
+albedo_color = Color(0.8, 0.7, 0.1, 1)
 roughness = 0.9
 texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_kmhdo"]
-size = Vector3(0.12, 0.24, 0.13)
-
-[sub_resource type="BoxMesh" id="BoxMesh_p2lct"]
-size = Vector3(0.35, 0.03, 1.8)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j3vej"]
-albedo_color = Color(0.5, 0.25, 0.1, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_atlx0"]
-size = Vector3(0.12, 0.15, 0.13)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6s7ii"]
-albedo_color = Color(0.9, 0.9, 0.85, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_ug1tt"]
 size = Vector3(0.12, 0.21, 0.13)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3nmqj"]
-albedo_color = Color(0.6, 0.1, 0.1, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_855he"]
-size = Vector3(0.12, 0.12, 0.13)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sg87j"]
-albedo_color = Color(0.1, 0.3, 0.6, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_rcde8"]
-size = Vector3(0.12, 0.18, 0.13)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q2ddm"]
-albedo_color = Color(0.8, 0.7, 0.1, 1)
-roughness = 0.9
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_o4lx2"]
-size = Vector3(0.12, 0.24, 0.13)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fbafe"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p2lct"]
 albedo_color = Color(0.15, 0.5, 0.2, 1)
 roughness = 0.9
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_23m7x"]
-size = Vector3(0.12, 0.15, 0.13)
+[sub_resource type="BoxMesh" id="BoxMesh_j3vej"]
+size = Vector3(0.12, 0.12, 0.13)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kkoox"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_atlx0"]
 albedo_color = Color(0.5, 0.25, 0.1, 1)
 roughness = 0.9
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_0j21m"]
-size = Vector3(0.12, 0.21, 0.13)
+[sub_resource type="BoxMesh" id="BoxMesh_6s7ii"]
+size = Vector3(0.12, 0.18, 0.13)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ybens"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ug1tt"]
 albedo_color = Color(0.9, 0.9, 0.85, 1)
 roughness = 0.9
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_pvg0n"]
-size = Vector3(0.12, 0.12, 0.13)
+[sub_resource type="BoxMesh" id="BoxMesh_3nmqj"]
+size = Vector3(0.12, 0.24, 0.13)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3khh"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_855he"]
 albedo_color = Color(0.6, 0.1, 0.1, 1)
 roughness = 0.9
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_vj33p"]
+[sub_resource type="BoxMesh" id="BoxMesh_sg87j"]
+size = Vector3(0.12, 0.15, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcde8"]
+albedo_color = Color(0.1, 0.3, 0.6, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_q2ddm"]
+size = Vector3(0.12, 0.21, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o4lx2"]
+albedo_color = Color(0.8, 0.7, 0.1, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_fbafe"]
+size = Vector3(0.12, 0.12, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_23m7x"]
+albedo_color = Color(0.15, 0.5, 0.2, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_kkoox"]
 size = Vector3(0.12, 0.18, 0.13)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0j21m"]
+albedo_color = Color(0.5, 0.25, 0.1, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ybens"]
+size = Vector3(0.12, 0.24, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pvg0n"]
+size = Vector3(0.35, 0.03, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3khh"]
+albedo_color = Color(0.5, 0.25, 0.1, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_vj33p"]
+size = Vector3(0.12, 0.15, 0.13)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cm7ug"]
+albedo_color = Color(0.9, 0.9, 0.85, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_2ab63"]
+size = Vector3(0.12, 0.21, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73l3y"]
+albedo_color = Color(0.6, 0.1, 0.1, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_aykav"]
+size = Vector3(0.12, 0.12, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_unwbp"]
+albedo_color = Color(0.1, 0.3, 0.6, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_2e2nh"]
+size = Vector3(0.12, 0.18, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hic36"]
+albedo_color = Color(0.8, 0.7, 0.1, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_so2qa"]
+size = Vector3(0.12, 0.24, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_anuue"]
+albedo_color = Color(0.15, 0.5, 0.2, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_o3qhr"]
+size = Vector3(0.12, 0.15, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vrg7"]
+albedo_color = Color(0.5, 0.25, 0.1, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ft5nb"]
+size = Vector3(0.12, 0.21, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o3s3x"]
+albedo_color = Color(0.9, 0.9, 0.85, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_maqr0"]
+size = Vector3(0.12, 0.12, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3qt1q"]
+albedo_color = Color(0.6, 0.1, 0.1, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_odctj"]
+size = Vector3(0.12, 0.18, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g00pg"]
 albedo_color = Color(0.85, 0.85, 0.88, 1)
 metallic = 0.2
 roughness = 0.4
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_2ab63"]
+[sub_resource type="BoxMesh" id="BoxMesh_bpf4n"]
 size = Vector3(0.6, 1.9, 0.75)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73l3y"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oq8s2"]
 albedo_color = Color(0.55, 0.8, 1, 1)
 roughness = 0.9
 emission_enabled = true
@@ -514,10 +540,10 @@ emission = Color(0.55, 0.8, 1, 1)
 emission_energy_multiplier = 0.7
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_aykav"]
+[sub_resource type="BoxMesh" id="BoxMesh_847bv"]
 size = Vector3(0.02, 1.6, 0.62)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_unwbp"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4iyys"]
 albedo_color = Color(0.9, 1, 0.92, 1)
 roughness = 0.9
 emission_enabled = true
@@ -525,73 +551,79 @@ emission = Color(0.9, 1, 0.92, 1)
 emission_energy_multiplier = 3.0
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_2e2nh"]
+[sub_resource type="BoxMesh" id="BoxMesh_30wcq"]
 size = Vector3(0.9, 0.04, 0.08)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hic36"]
-albedo_color = Color(0.45, 0.45, 0.48, 1)
-metallic = 0.8
-roughness = 0.45
-texture_filter = 0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tiwcg"]
+albedo_texture = ExtResource("7_2vvms")
+metallic = 0.6
+roughness = 0.5
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_so2qa"]
-size = Vector3(1.1, 0.055, 0.02)
+[sub_resource type="BoxMesh" id="BoxMesh_641b5"]
+size = Vector3(1.1, 0.04, 0.02)
 
-[sub_resource type="BoxMesh" id="BoxMesh_anuue"]
-size = Vector3(1.1, 0.055, 0.02)
+[sub_resource type="BoxMesh" id="BoxMesh_01val"]
+size = Vector3(1.1, 0.04, 0.02)
 
-[sub_resource type="BoxMesh" id="BoxMesh_o3qhr"]
-size = Vector3(1.1, 0.055, 0.02)
+[sub_resource type="BoxMesh" id="BoxMesh_mkv2j"]
+size = Vector3(1.1, 0.04, 0.02)
 
-[sub_resource type="BoxMesh" id="BoxMesh_3vrg7"]
-size = Vector3(1.1, 0.055, 0.02)
+[sub_resource type="BoxMesh" id="BoxMesh_fpqvc"]
+size = Vector3(1.1, 0.04, 0.02)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ft5nb"]
-size = Vector3(1.1, 0.055, 0.02)
+[sub_resource type="BoxMesh" id="BoxMesh_bila6"]
+size = Vector3(1.1, 0.04, 0.02)
 
-[sub_resource type="BoxMesh" id="BoxMesh_o3s3x"]
-size = Vector3(1.1, 0.055, 0.02)
+[sub_resource type="BoxMesh" id="BoxMesh_njxng"]
+size = Vector3(1.1, 0.04, 0.02)
 
-[sub_resource type="BoxMesh" id="BoxMesh_maqr0"]
-size = Vector3(1.1, 0.055, 0.02)
+[sub_resource type="BoxMesh" id="BoxMesh_xppna"]
+size = Vector3(1.1, 0.04, 0.02)
 
-[sub_resource type="BoxMesh" id="BoxMesh_3qt1q"]
-size = Vector3(1.1, 0.055, 0.02)
+[sub_resource type="BoxMesh" id="BoxMesh_jx27c"]
+size = Vector3(1.1, 0.04, 0.02)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_odctj"]
-albedo_color = Color(0.35, 0.34, 0.33, 1)
-roughness = 0.9
-texture_filter = 0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vhhu6"]
+albedo_texture = ExtResource("8_ufvdx")
+roughness = 0.85
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_g00pg"]
+[sub_resource type="BoxMesh" id="BoxMesh_autnl"]
 size = Vector3(10, 0.1, 3.5)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bpf4n"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6c0i7"]
 albedo_color = Color(0.55, 0.53, 0.5, 1)
 roughness = 0.9
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_oq8s2"]
+[sub_resource type="BoxMesh" id="BoxMesh_t85de"]
 size = Vector3(10, 0.15, 0.2)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_847bv"]
-albedo_color = Color(0.1, 0.1, 0.11, 1)
-roughness = 0.9
-texture_filter = 0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cpibm"]
+albedo_texture = ExtResource("9_tbujt")
+roughness = 0.85
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_4iyys"]
+[sub_resource type="BoxMesh" id="BoxMesh_44sdq"]
 size = Vector3(10, 0.1, 8)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_30wcq"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h818b"]
 albedo_color = Color(0.12, 0.13, 0.12, 1)
 metallic = 0.5
 roughness = 0.6
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_tiwcg"]
+[sub_resource type="BoxMesh" id="BoxMesh_4tjic"]
 size = Vector3(0.1, 3.2, 0.1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_641b5"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_velsm"]
 albedo_color = Color(1, 0.65, 0.3, 1)
 roughness = 0.9
 emission_enabled = true
@@ -599,38 +631,164 @@ emission = Color(1, 0.65, 0.3, 1)
 emission_energy_multiplier = 3.0
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_01val"]
+[sub_resource type="BoxMesh" id="BoxMesh_skhqc"]
 size = Vector3(0.5, 0.1, 0.25)
 
-[sub_resource type="BoxMesh" id="BoxMesh_mkv2j"]
+[sub_resource type="BoxMesh" id="BoxMesh_ybltb"]
 size = Vector3(0.06, 2.4, 0.06)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fpqvc"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgk1x"]
 albedo_color = Color(0.1, 0.35, 0.7, 1)
 roughness = 0.9
 texture_filter = 0
 
-[sub_resource type="BoxMesh" id="BoxMesh_bila6"]
+[sub_resource type="BoxMesh" id="BoxMesh_s5ud3"]
 size = Vector3(0.45, 0.3, 0.03)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_njxng"]
-albedo_color = Color(0.3, 0.3, 0.3, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_juu55"]
+albedo_color = Color(0.35, 0.33, 0.36, 1)
+albedo_texture = ExtResource("4_g3u8p")
+roughness = 0.85
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ktdfl"]
+size = Vector3(14, 12, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xw0tl"]
+albedo_color = Color(1, 0.75, 0.45, 1)
 roughness = 0.9
+emission_enabled = true
+emission = Color(1, 0.75, 0.45, 1)
+emission_energy_multiplier = 1.6
 texture_filter = 0
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_xppna"]
-radius = 0.26
-height = 1.45
-radial_segments = 8
-rings = 2
+[sub_resource type="BoxMesh" id="BoxMesh_fkh2x"]
+size = Vector3(1, 1.3, 0.1)
 
-[sub_resource type="SphereMesh" id="SphereMesh_jx27c"]
-radius = 0.15
-height = 0.3
-radial_segments = 8
-rings = 4
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gn88y"]
+albedo_color = Color(0.03, 0.03, 0.05, 1)
+metallic = 0.3
+roughness = 0.2
+texture_filter = 0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vhhu6"]
+[sub_resource type="BoxMesh" id="BoxMesh_i366g"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1e012"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a27xm"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u2v1j"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ttua2"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uwj24"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hynuu"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8o3u6"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iqwyk"]
+albedo_color = Color(0.4, 0.55, 1, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.4, 0.55, 1, 1)
+emission_energy_multiplier = 1.4
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_rab5o"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mbkl5"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gcs1h"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uohmy"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ooyst"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ewy1b"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_637y7"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a0hio"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rwbln"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_am8dg"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3v3bu"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ovu52"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v1tyc"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jfsya"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hr2vh"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s7gbr"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xbf0b"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6kee4"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nfpvh"]
+size = Vector3(1, 1.3, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1if66"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+albedo_texture = ExtResource("7_2vvms")
+metallic = 0.5
+roughness = 0.6
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_7co5q"]
+size = Vector3(3.2, 2.6, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o05f6"]
+albedo_color = Color(0.1, 1, 0.35, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.1, 1, 0.35, 1)
+emission_energy_multiplier = 3.0
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_r2c28"]
+size = Vector3(0.3, 0.9, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kjoj1"]
+size = Vector3(0.9, 0.3, 0.1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l7kk6"]
 content_margin_left = 30.0
 content_margin_top = 30.0
 content_margin_right = 30.0
@@ -641,338 +799,338 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[node name="Kiosco" type="Control" unique_id=1224463099]
+[node name="Kiosco" type="Control" unique_id=846174916]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme = SubResource("Theme_jypy0")
-script = ExtResource("1_m85c5")
+theme = SubResource("Theme_pogor")
+script = ExtResource("1_jypy0")
 
-[node name="Pantalla" type="SubViewportContainer" parent="." unique_id=396823643]
+[node name="Pantalla" type="SubViewportContainer" parent="." unique_id=905832053]
 unique_name_in_owner = true
 texture_filter = 1
-material = SubResource("ShaderMaterial_c7xso")
+material = SubResource("ShaderMaterial_psa1h")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 stretch = true
-stretch_shrink = 3
+stretch_shrink = 2
 
-[node name="Mundo3D" type="SubViewport" parent="Pantalla" unique_id=1515228295]
-positional_shadow_atlas_size = 0
+[node name="Mundo3D" type="SubViewport" parent="Pantalla" unique_id=1431902734]
 size = Vector2i(240, 427)
 
-[node name="Kiosco3D" type="Node3D" parent="Pantalla/Mundo3D" unique_id=1417284199]
+[node name="Kiosco3D" type="Node3D" parent="Pantalla/Mundo3D" unique_id=1326559487]
 
-[node name="Ambiente" type="WorldEnvironment" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=2032075613]
-environment = SubResource("Environment_x7n5a")
+[node name="Ambiente" type="WorldEnvironment" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=1889015484]
+environment = SubResource("Environment_sf8ot")
 
-[node name="Camara" type="Camera3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=465453814]
+[node name="Camara" type="Camera3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=1179616765]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 0.99639803, 0.08479986, 0, -0.08479986, 0.99639803, 0, 1.5, 1.35)
+transform = Transform3D(1, 0, 0, 0, 0.9952746, 0.09709999, 0, -0.09709999, 0.9952746, 0, 1.5, 1.05)
 keep_aspect = 0
-fov = 72.0
+fov = 62.0
 
-[node name="Interior" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=2012113400]
+[node name="Interior" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=1497815120]
 
-[node name="Piso" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=1351394229]
+[node name="Piso" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=1000902052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.025, 0.5)
-material_override = SubResource("StandardMaterial3D_g3u8p")
-mesh = SubResource("BoxMesh_yk72j")
-
-[node name="Techo" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=1418691103]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.625, 0.5)
-material_override = SubResource("StandardMaterial3D_vmklr")
-mesh = SubResource("BoxMesh_2vvms")
-
-[node name="ParedIzquierda" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=354485260]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.3, 0.5)
-material_override = SubResource("StandardMaterial3D_ufvdx")
-mesh = SubResource("BoxMesh_tbujt")
-
-[node name="ParedDerecha" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=757194350]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.3, 0.5)
-material_override = SubResource("StandardMaterial3D_ufvdx")
-mesh = SubResource("BoxMesh_7fnr4")
-
-[node name="FrenteAbajo" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=866502211]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1)
-material_override = SubResource("StandardMaterial3D_ul2ny")
-mesh = SubResource("BoxMesh_i88yb")
-
-[node name="FrenteArriba" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=898985383]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -1)
-material_override = SubResource("StandardMaterial3D_ufvdx")
-mesh = SubResource("BoxMesh_73m1o")
-
-[node name="FrenteIzquierda" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=1789694618]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.075, 1.4, -1)
-material_override = SubResource("StandardMaterial3D_ufvdx")
-mesh = SubResource("BoxMesh_fcow8")
-
-[node name="FrenteDerecha" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=907012613]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.075, 1.4, -1)
-material_override = SubResource("StandardMaterial3D_ufvdx")
-mesh = SubResource("BoxMesh_04uwh")
-
-[node name="MarcoArriba" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=250634179]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -0.98)
-material_override = SubResource("StandardMaterial3D_44y22")
-mesh = SubResource("BoxMesh_pogor")
-
-[node name="MarcoIzquierda" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=1515708946]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.575, 1.4, -0.98)
-material_override = SubResource("StandardMaterial3D_44y22")
-mesh = SubResource("BoxMesh_psa1h")
-
-[node name="MarcoDerecha" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=1471988620]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.575, 1.4, -0.98)
-material_override = SubResource("StandardMaterial3D_44y22")
-mesh = SubResource("BoxMesh_sf8ot")
-
-[node name="Mostrador" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=838277511]
-
-[node name="Tapa" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=320566216]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.7)
 material_override = SubResource("StandardMaterial3D_xj0h3")
 mesh = SubResource("BoxMesh_koybu")
 
-[node name="Frente" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=1451043549]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -0.42)
+[node name="Techo" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=428403303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.625, 0.5)
 material_override = SubResource("StandardMaterial3D_rvju4")
 mesh = SubResource("BoxMesh_52ewq")
 
-[node name="CajaRegistradora" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=2077804960]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1.14, -0.72)
+[node name="ParedIzquierda" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=362344079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.3, 0.5)
 material_override = SubResource("StandardMaterial3D_uxall")
 mesh = SubResource("BoxMesh_c1mhi")
 
-[node name="Pantallita" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=570255387]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1.22, -0.56)
-material_override = SubResource("StandardMaterial3D_e4ppk")
-mesh = SubResource("BoxMesh_6vg7u")
+[node name="ParedDerecha" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=273984158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.3, 0.5)
+material_override = SubResource("StandardMaterial3D_uxall")
+mesh = SubResource("BoxMesh_e4ppk")
 
-[node name="CuadernoAbuela" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=563267102]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 1.045, -0.62)
-material_override = SubResource("StandardMaterial3D_r3gdt")
+[node name="FrenteAbajo" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=774039884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1)
+material_override = SubResource("StandardMaterial3D_6vg7u")
+mesh = SubResource("BoxMesh_r3gdt")
+
+[node name="FrenteArriba" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=1711425229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -1)
+material_override = SubResource("StandardMaterial3D_uxall")
 mesh = SubResource("BoxMesh_if1la")
 
-[node name="Alfajor0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=1105383117]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.06, -0.85)
-material_override = SubResource("StandardMaterial3D_evbs6")
+[node name="FrenteIzquierda" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=1766871366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.075, 1.4, -1)
+material_override = SubResource("StandardMaterial3D_uxall")
+mesh = SubResource("BoxMesh_evbs6")
+
+[node name="FrenteDerecha" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=854076968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.075, 1.4, -1)
+material_override = SubResource("StandardMaterial3D_uxall")
 mesh = SubResource("BoxMesh_nkvxd")
 
-[node name="Alfajor1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=970825854]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.06, -0.85)
+[node name="MarcoArriba" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=1950482169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -0.98)
 material_override = SubResource("StandardMaterial3D_gkctp")
 mesh = SubResource("BoxMesh_477x6")
 
-[node name="Alfajor2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=2122108061]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 1.06, -0.85)
-material_override = SubResource("StandardMaterial3D_w2pgk")
+[node name="MarcoIzquierda" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=872417123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.575, 1.4, -0.98)
+material_override = SubResource("StandardMaterial3D_gkctp")
+mesh = SubResource("BoxMesh_w2pgk")
+
+[node name="MarcoDerecha" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Interior" unique_id=903729695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.575, 1.4, -0.98)
+material_override = SubResource("StandardMaterial3D_gkctp")
 mesh = SubResource("BoxMesh_ljynk")
 
-[node name="Alfajor3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=398256439]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.115, -0.85)
+[node name="Mostrador" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=439817352]
+
+[node name="Tapa" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=85814925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.7)
 material_override = SubResource("StandardMaterial3D_0fahl")
 mesh = SubResource("BoxMesh_brnfo")
 
-[node name="Alfajor4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=1307634895]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.115, -0.85)
+[node name="Frente" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=1098101636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -0.42)
 material_override = SubResource("StandardMaterial3D_nwpph")
 mesh = SubResource("BoxMesh_6syti")
 
-[node name="Alfajor5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=540704246]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 1.115, -0.85)
+[node name="CajaRegistradora" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=136352148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1.14, -0.72)
 material_override = SubResource("StandardMaterial3D_vayq1")
 mesh = SubResource("BoxMesh_v32e8")
 
-[node name="Estantes" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=1694550069]
-
-[node name="Estante0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=618746227]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.32, 1.25, 0.3)
+[node name="Pantallita" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=1177290142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1.22, -0.56)
 material_override = SubResource("StandardMaterial3D_g4mea")
 mesh = SubResource("BoxMesh_cecfi")
 
-[node name="Golosina0_0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=2037566988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.325, -0.45)
+[node name="CuadernoAbuela" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=1603048229]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 1.045, -0.62)
 material_override = SubResource("StandardMaterial3D_lp8h3")
 mesh = SubResource("BoxMesh_8xaof")
 
-[node name="Golosina0_1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=25652324]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.355, -0.27)
+[node name="Alfajor0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=1034994555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.06, -0.85)
 material_override = SubResource("StandardMaterial3D_ippe3")
 mesh = SubResource("BoxMesh_i3ajr")
 
-[node name="Golosina0_2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1444455609]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.385, -0.09)
+[node name="Alfajor1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=1162896348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.06, -0.85)
 material_override = SubResource("StandardMaterial3D_5hads")
 mesh = SubResource("BoxMesh_xmpjv")
 
-[node name="Golosina0_3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1860498843]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.34, 0.09)
+[node name="Alfajor2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=873290513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 1.06, -0.85)
 material_override = SubResource("StandardMaterial3D_hdw84")
 mesh = SubResource("BoxMesh_8dmdo")
 
-[node name="Golosina0_4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=2136885593]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.37, 0.27)
+[node name="Alfajor3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=1268793456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.115, -0.85)
 material_override = SubResource("StandardMaterial3D_byi3e")
 mesh = SubResource("BoxMesh_xjaij")
 
-[node name="Golosina0_5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1304577969]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.325, 0.45)
+[node name="Alfajor4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=2116883070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.115, -0.85)
 material_override = SubResource("StandardMaterial3D_m0nce")
 mesh = SubResource("BoxMesh_g4uvx")
 
-[node name="Golosina0_6" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1799728963]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.355, 0.63)
+[node name="Alfajor5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Mostrador" unique_id=1859187860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 1.115, -0.85)
 material_override = SubResource("StandardMaterial3D_hsgm3")
 mesh = SubResource("BoxMesh_sxfl1")
 
-[node name="Golosina0_7" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=863932994]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.385, 0.81)
+[node name="Estantes" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=2070146858]
+
+[node name="Estante0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1992992240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.32, 1.25, 0.3)
 material_override = SubResource("StandardMaterial3D_7hfhg")
 mesh = SubResource("BoxMesh_y17a5")
 
-[node name="Golosina0_8" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=2011204815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.34, 0.99)
+[node name="Golosina0_0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1953555223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.325, -0.45)
 material_override = SubResource("StandardMaterial3D_4mqyj")
 mesh = SubResource("BoxMesh_7vlbi")
 
-[node name="Estante1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1380434496]
+[node name="Golosina0_1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1838287824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.355, -0.27)
+material_override = SubResource("StandardMaterial3D_p80yv")
+mesh = SubResource("BoxMesh_dpve5")
+
+[node name="Golosina0_2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1334722448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.385, -0.09)
+material_override = SubResource("StandardMaterial3D_axnh4")
+mesh = SubResource("BoxMesh_fuvjn")
+
+[node name="Golosina0_3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=81557809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.34, 0.09)
+material_override = SubResource("StandardMaterial3D_12jom")
+mesh = SubResource("BoxMesh_d364a")
+
+[node name="Golosina0_4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=672829199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.37, 0.27)
+material_override = SubResource("StandardMaterial3D_j70cf")
+mesh = SubResource("BoxMesh_unfnw")
+
+[node name="Golosina0_5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1886438656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.325, 0.45)
+material_override = SubResource("StandardMaterial3D_m38se")
+mesh = SubResource("BoxMesh_fwce7")
+
+[node name="Golosina0_6" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=479142808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.355, 0.63)
+material_override = SubResource("StandardMaterial3D_7fjiq")
+mesh = SubResource("BoxMesh_iwryk")
+
+[node name="Golosina0_7" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1988708514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.385, 0.81)
+material_override = SubResource("StandardMaterial3D_jpue5")
+mesh = SubResource("BoxMesh_ctgp2")
+
+[node name="Golosina0_8" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=981318020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.34, 0.99)
+material_override = SubResource("StandardMaterial3D_14jfm")
+mesh = SubResource("BoxMesh_0os3b")
+
+[node name="Estante1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=725566197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.32, 1.67, 0.3)
-material_override = SubResource("StandardMaterial3D_g4mea")
-mesh = SubResource("BoxMesh_p80yv")
-
-[node name="Golosina1_0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1815180182]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.79, -0.45)
-material_override = SubResource("StandardMaterial3D_dpve5")
-mesh = SubResource("BoxMesh_axnh4")
-
-[node name="Golosina1_1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1896378068]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.745, -0.27)
-material_override = SubResource("StandardMaterial3D_fuvjn")
-mesh = SubResource("BoxMesh_12jom")
-
-[node name="Golosina1_2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1259363295]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.775, -0.09)
-material_override = SubResource("StandardMaterial3D_d364a")
-mesh = SubResource("BoxMesh_j70cf")
-
-[node name="Golosina1_3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=364098303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.805, 0.09)
-material_override = SubResource("StandardMaterial3D_unfnw")
-mesh = SubResource("BoxMesh_m38se")
-
-[node name="Golosina1_4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1538510228]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.76, 0.27)
-material_override = SubResource("StandardMaterial3D_fwce7")
-mesh = SubResource("BoxMesh_7fjiq")
-
-[node name="Golosina1_5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=53477470]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.79, 0.45)
-material_override = SubResource("StandardMaterial3D_iwryk")
-mesh = SubResource("BoxMesh_jpue5")
-
-[node name="Golosina1_6" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=2049672874]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.745, 0.63)
-material_override = SubResource("StandardMaterial3D_ctgp2")
-mesh = SubResource("BoxMesh_14jfm")
-
-[node name="Golosina1_7" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1601261649]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.775, 0.81)
-material_override = SubResource("StandardMaterial3D_0os3b")
+material_override = SubResource("StandardMaterial3D_7hfhg")
 mesh = SubResource("BoxMesh_oxs1e")
 
-[node name="Golosina1_8" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1940483957]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.805, 0.99)
+[node name="Golosina1_0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1117657300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.79, -0.45)
 material_override = SubResource("StandardMaterial3D_kk0x4")
 mesh = SubResource("BoxMesh_kmhdo")
 
-[node name="Estante2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=824475632]
+[node name="Golosina1_1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=2094640688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.745, -0.27)
+material_override = SubResource("StandardMaterial3D_p2lct")
+mesh = SubResource("BoxMesh_j3vej")
+
+[node name="Golosina1_2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=420195613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.775, -0.09)
+material_override = SubResource("StandardMaterial3D_atlx0")
+mesh = SubResource("BoxMesh_6s7ii")
+
+[node name="Golosina1_3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=185597117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.805, 0.09)
+material_override = SubResource("StandardMaterial3D_ug1tt")
+mesh = SubResource("BoxMesh_3nmqj")
+
+[node name="Golosina1_4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=67039369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.76, 0.27)
+material_override = SubResource("StandardMaterial3D_855he")
+mesh = SubResource("BoxMesh_sg87j")
+
+[node name="Golosina1_5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=637866301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.79, 0.45)
+material_override = SubResource("StandardMaterial3D_rcde8")
+mesh = SubResource("BoxMesh_q2ddm")
+
+[node name="Golosina1_6" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1254913859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.745, 0.63)
+material_override = SubResource("StandardMaterial3D_o4lx2")
+mesh = SubResource("BoxMesh_fbafe")
+
+[node name="Golosina1_7" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=343971562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.775, 0.81)
+material_override = SubResource("StandardMaterial3D_23m7x")
+mesh = SubResource("BoxMesh_kkoox")
+
+[node name="Golosina1_8" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1962116107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.805, 0.99)
+material_override = SubResource("StandardMaterial3D_0j21m")
+mesh = SubResource("BoxMesh_ybens")
+
+[node name="Estante2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=792196070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.32, 2.09, 0.3)
-material_override = SubResource("StandardMaterial3D_g4mea")
-mesh = SubResource("BoxMesh_p2lct")
-
-[node name="Golosina2_0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=745917169]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.18, -0.45)
-material_override = SubResource("StandardMaterial3D_j3vej")
-mesh = SubResource("BoxMesh_atlx0")
-
-[node name="Golosina2_1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=446602767]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.21, -0.27)
-material_override = SubResource("StandardMaterial3D_6s7ii")
-mesh = SubResource("BoxMesh_ug1tt")
-
-[node name="Golosina2_2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1669553119]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.165, -0.09)
-material_override = SubResource("StandardMaterial3D_3nmqj")
-mesh = SubResource("BoxMesh_855he")
-
-[node name="Golosina2_3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=2113146111]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.195, 0.09)
-material_override = SubResource("StandardMaterial3D_sg87j")
-mesh = SubResource("BoxMesh_rcde8")
-
-[node name="Golosina2_4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1624207052]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.225, 0.27)
-material_override = SubResource("StandardMaterial3D_q2ddm")
-mesh = SubResource("BoxMesh_o4lx2")
-
-[node name="Golosina2_5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1988983621]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.18, 0.45)
-material_override = SubResource("StandardMaterial3D_fbafe")
-mesh = SubResource("BoxMesh_23m7x")
-
-[node name="Golosina2_6" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1871587298]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.21, 0.63)
-material_override = SubResource("StandardMaterial3D_kkoox")
-mesh = SubResource("BoxMesh_0j21m")
-
-[node name="Golosina2_7" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=2089774268]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.165, 0.81)
-material_override = SubResource("StandardMaterial3D_ybens")
+material_override = SubResource("StandardMaterial3D_7hfhg")
 mesh = SubResource("BoxMesh_pvg0n")
 
-[node name="Golosina2_8" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=865771387]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.195, 0.99)
+[node name="Golosina2_0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1480711624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.18, -0.45)
 material_override = SubResource("StandardMaterial3D_f3khh")
 mesh = SubResource("BoxMesh_vj33p")
 
-[node name="Heladera" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=797393694]
-
-[node name="Cuerpo" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Heladera" unique_id=685530706]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.95, 0.45)
+[node name="Golosina2_1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1497333750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.21, -0.27)
 material_override = SubResource("StandardMaterial3D_cm7ug")
 mesh = SubResource("BoxMesh_2ab63")
 
-[node name="Vidrio" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Heladera" unique_id=945834788]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89, 1, 0.45)
+[node name="Golosina2_2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=431480822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.165, -0.09)
 material_override = SubResource("StandardMaterial3D_73l3y")
 mesh = SubResource("BoxMesh_aykav")
 
-[node name="LuzHeladera" type="OmniLight3D" parent="Pantalla/Mundo3D/Kiosco3D/Heladera" unique_id=1530844561]
+[node name="Golosina2_3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1747576421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.195, 0.09)
+material_override = SubResource("StandardMaterial3D_unwbp")
+mesh = SubResource("BoxMesh_2e2nh")
+
+[node name="Golosina2_4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=2120980770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.225, 0.27)
+material_override = SubResource("StandardMaterial3D_hic36")
+mesh = SubResource("BoxMesh_so2qa")
+
+[node name="Golosina2_5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=284967387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.18, 0.45)
+material_override = SubResource("StandardMaterial3D_anuue")
+mesh = SubResource("BoxMesh_o3qhr")
+
+[node name="Golosina2_6" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=385538785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.21, 0.63)
+material_override = SubResource("StandardMaterial3D_3vrg7")
+mesh = SubResource("BoxMesh_ft5nb")
+
+[node name="Golosina2_7" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=1908794226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.165, 0.81)
+material_override = SubResource("StandardMaterial3D_o3s3x")
+mesh = SubResource("BoxMesh_maqr0")
+
+[node name="Golosina2_8" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Estantes" unique_id=899499396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.195, 0.99)
+material_override = SubResource("StandardMaterial3D_3qt1q")
+mesh = SubResource("BoxMesh_odctj")
+
+[node name="Heladera" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=460202144]
+
+[node name="Cuerpo" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Heladera" unique_id=2024971178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.95, 0.45)
+material_override = SubResource("StandardMaterial3D_g00pg")
+mesh = SubResource("BoxMesh_bpf4n")
+
+[node name="Vidrio" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Heladera" unique_id=1769853079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89, 1, 0.45)
+material_override = SubResource("StandardMaterial3D_oq8s2")
+mesh = SubResource("BoxMesh_847bv")
+
+[node name="LuzHeladera" type="OmniLight3D" parent="Pantalla/Mundo3D/Kiosco3D/Heladera" unique_id=1272264160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.2, 0.45)
 light_color = Color(0.6, 0.85, 1, 1)
 light_energy = 0.4
 omni_range = 1.4
 
-[node name="Tubo" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=1423534938]
+[node name="Tubo" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=640584233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.57, 0.2)
-material_override = SubResource("StandardMaterial3D_unwbp")
-mesh = SubResource("BoxMesh_2e2nh")
+material_override = SubResource("StandardMaterial3D_4iyys")
+mesh = SubResource("BoxMesh_30wcq")
 
-[node name="LuzTubo" type="OmniLight3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=576919441]
+[node name="LuzTubo" type="OmniLight3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=1076400974]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0.2)
 light_color = Color(0.85, 1, 0.9, 1)
 light_energy = 1.1
+shadow_enabled = true
 omni_range = 4.5
 
-[node name="Cartel" type="Label3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=832409712]
+[node name="Cartel" type="Label3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=133246169]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -0.94)
 pixel_size = 0.004
@@ -982,145 +1140,302 @@ text = "777"
 font_size = 110
 outline_size = 18
 
-[node name="LuzCartel" type="OmniLight3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=1727776277]
+[node name="LuzCartel" type="OmniLight3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=1744449770]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -0.75)
 light_color = Color(1, 0.15, 0.2, 1)
 light_energy = 0.8
 omni_range = 2.0
 
-[node name="Reja" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=1601112524]
+[node name="Reja" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=854781216]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -1.08)
 
-[node name="Lama0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=116605118]
+[node name="Lama0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=679887350]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
-material_override = SubResource("StandardMaterial3D_hic36")
-mesh = SubResource("BoxMesh_so2qa")
+material_override = SubResource("StandardMaterial3D_tiwcg")
+mesh = SubResource("BoxMesh_641b5")
 
-[node name="Lama1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=1342475860]
+[node name="Lama1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=126274673]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
-material_override = SubResource("StandardMaterial3D_hic36")
-mesh = SubResource("BoxMesh_anuue")
-
-[node name="Lama2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=1770778950]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
-material_override = SubResource("StandardMaterial3D_hic36")
-mesh = SubResource("BoxMesh_o3qhr")
-
-[node name="Lama3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=1153599441]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-material_override = SubResource("StandardMaterial3D_hic36")
-mesh = SubResource("BoxMesh_3vrg7")
-
-[node name="Lama4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=134748730]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
-material_override = SubResource("StandardMaterial3D_hic36")
-mesh = SubResource("BoxMesh_ft5nb")
-
-[node name="Lama5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=1241115441]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
-material_override = SubResource("StandardMaterial3D_hic36")
-mesh = SubResource("BoxMesh_o3s3x")
-
-[node name="Lama6" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=1314154746]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
-material_override = SubResource("StandardMaterial3D_hic36")
-mesh = SubResource("BoxMesh_maqr0")
-
-[node name="Lama7" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=256974732]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-material_override = SubResource("StandardMaterial3D_hic36")
-mesh = SubResource("BoxMesh_3qt1q")
-
-[node name="Afuera" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=773561900]
-
-[node name="Vereda" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=681236745]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -2.8)
-material_override = SubResource("StandardMaterial3D_odctj")
-mesh = SubResource("BoxMesh_g00pg")
-
-[node name="Cordon" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=730099328]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.6)
-material_override = SubResource("StandardMaterial3D_bpf4n")
-mesh = SubResource("BoxMesh_oq8s2")
-
-[node name="Calle" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=555140569]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, -8.6)
-material_override = SubResource("StandardMaterial3D_847bv")
-mesh = SubResource("BoxMesh_4iyys")
-
-[node name="PosteFarol" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=2073657166]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, -4.3)
-material_override = SubResource("StandardMaterial3D_30wcq")
-mesh = SubResource("BoxMesh_tiwcg")
-
-[node name="Farol" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=70651015]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.2, -4.3)
-material_override = SubResource("StandardMaterial3D_641b5")
+material_override = SubResource("StandardMaterial3D_tiwcg")
 mesh = SubResource("BoxMesh_01val")
 
-[node name="LuzFarol" type="OmniLight3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=2110798213]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 2.9, -4)
-light_color = Color(1, 0.62, 0.3, 1)
-light_energy = 1.6
-omni_range = 6.0
-
-[node name="PosteParada" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1580509892]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.2, -4.3)
-material_override = SubResource("StandardMaterial3D_30wcq")
+[node name="Lama2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=1818887483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+material_override = SubResource("StandardMaterial3D_tiwcg")
 mesh = SubResource("BoxMesh_mkv2j")
 
-[node name="CartelParada" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=552128548]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.3, -4.3)
-material_override = SubResource("StandardMaterial3D_fpqvc")
+[node name="Lama3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=1218542993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+material_override = SubResource("StandardMaterial3D_tiwcg")
+mesh = SubResource("BoxMesh_fpqvc")
+
+[node name="Lama4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=117719725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+material_override = SubResource("StandardMaterial3D_tiwcg")
 mesh = SubResource("BoxMesh_bila6")
 
-[node name="LuzVentanita" type="OmniLight3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=880597837]
+[node name="Lama5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=1706220079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+material_override = SubResource("StandardMaterial3D_tiwcg")
+mesh = SubResource("BoxMesh_njxng")
+
+[node name="Lama6" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=444120393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+material_override = SubResource("StandardMaterial3D_tiwcg")
+mesh = SubResource("BoxMesh_xppna")
+
+[node name="Lama7" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Reja" unique_id=1972687159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+material_override = SubResource("StandardMaterial3D_tiwcg")
+mesh = SubResource("BoxMesh_jx27c")
+
+[node name="Afuera" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=1236895808]
+
+[node name="Vereda" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=108760097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -2.8)
+material_override = SubResource("StandardMaterial3D_vhhu6")
+mesh = SubResource("BoxMesh_autnl")
+
+[node name="Cordon" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=21329651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.6)
+material_override = SubResource("StandardMaterial3D_6c0i7")
+mesh = SubResource("BoxMesh_t85de")
+
+[node name="Calle" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=709573202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, -8.6)
+material_override = SubResource("StandardMaterial3D_cpibm")
+mesh = SubResource("BoxMesh_44sdq")
+
+[node name="PosteFarol" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=837752185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, -4.3)
+material_override = SubResource("StandardMaterial3D_h818b")
+mesh = SubResource("BoxMesh_4tjic")
+
+[node name="Farol" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1930076957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.2, -4.3)
+material_override = SubResource("StandardMaterial3D_velsm")
+mesh = SubResource("BoxMesh_skhqc")
+
+[node name="LuzFarol" type="OmniLight3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=94651415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 2.9, -4)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 9.0
+
+[node name="PosteParada" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1517757050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.2, -4.3)
+material_override = SubResource("StandardMaterial3D_h818b")
+mesh = SubResource("BoxMesh_ybltb")
+
+[node name="CartelParada" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1457988559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.3, -4.3)
+material_override = SubResource("StandardMaterial3D_tgk1x")
+mesh = SubResource("BoxMesh_s5ud3")
+
+[node name="EdificioEnfrente" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=95587032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -13)
+material_override = SubResource("StandardMaterial3D_juu55")
+mesh = SubResource("BoxMesh_ktdfl")
+
+[node name="Ventana0_0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=449967507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, -12.72)
+material_override = SubResource("StandardMaterial3D_xw0tl")
+mesh = SubResource("BoxMesh_fkh2x")
+
+[node name="Ventana0_1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=172893138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.6, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_i366g")
+
+[node name="Ventana0_2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=760432962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_1e012")
+
+[node name="Ventana0_3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=322452805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -12.72)
+material_override = SubResource("StandardMaterial3D_xw0tl")
+mesh = SubResource("BoxMesh_a27xm")
+
+[node name="Ventana0_4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=2064969999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_u2v1j")
+
+[node name="Ventana0_5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1370168750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.6, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_ttua2")
+
+[node name="Ventana0_6" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1946577697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, -12.72)
+material_override = SubResource("StandardMaterial3D_xw0tl")
+mesh = SubResource("BoxMesh_uwj24")
+
+[node name="Ventana1_0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=450305853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4.4, -12.72)
+material_override = SubResource("StandardMaterial3D_xw0tl")
+mesh = SubResource("BoxMesh_hynuu")
+
+[node name="Ventana1_1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=924689307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.4, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_8o3u6")
+
+[node name="Ventana1_2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1340928519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4.4, -12.72)
+material_override = SubResource("StandardMaterial3D_iqwyk")
+mesh = SubResource("BoxMesh_rab5o")
+
+[node name="Ventana1_3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=552155802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, -12.72)
+material_override = SubResource("StandardMaterial3D_xw0tl")
+mesh = SubResource("BoxMesh_mbkl5")
+
+[node name="Ventana1_4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1140715472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.4, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_gcs1h")
+
+[node name="Ventana1_5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=747349088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.4, -12.72)
+material_override = SubResource("StandardMaterial3D_iqwyk")
+mesh = SubResource("BoxMesh_uohmy")
+
+[node name="Ventana1_6" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=673670467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4.4, -12.72)
+material_override = SubResource("StandardMaterial3D_xw0tl")
+mesh = SubResource("BoxMesh_ooyst")
+
+[node name="Ventana2_0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=35974667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 7.2, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_ewy1b")
+
+[node name="Ventana2_1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=450071528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 7.2, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_637y7")
+
+[node name="Ventana2_2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=836161001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 7.2, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_a0hio")
+
+[node name="Ventana2_3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=478428359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_rwbln")
+
+[node name="Ventana2_4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=2012399137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 7.2, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_am8dg")
+
+[node name="Ventana2_5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=2100658052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 7.2, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_3v3bu")
+
+[node name="Ventana2_6" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=538627512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 7.2, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_ovu52")
+
+[node name="Ventana3_0" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1142544728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 10, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_v1tyc")
+
+[node name="Ventana3_1" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=2044127784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 10, -12.72)
+material_override = SubResource("StandardMaterial3D_xw0tl")
+mesh = SubResource("BoxMesh_jfsya")
+
+[node name="Ventana3_2" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=903252555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 10, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_hr2vh")
+
+[node name="Ventana3_3" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=530756892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_s7gbr")
+
+[node name="Ventana3_4" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1202865643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 10, -12.72)
+material_override = SubResource("StandardMaterial3D_xw0tl")
+mesh = SubResource("BoxMesh_xbf0b")
+
+[node name="Ventana3_5" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1055109610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 10, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_6kee4")
+
+[node name="Ventana3_6" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1358137664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 10, -12.72)
+material_override = SubResource("StandardMaterial3D_gn88y")
+mesh = SubResource("BoxMesh_nfpvh")
+
+[node name="Persiana" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1321875841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.3, -12.7)
+material_override = SubResource("StandardMaterial3D_1if66")
+mesh = SubResource("BoxMesh_7co5q")
+
+[node name="CruzV" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=1959833477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.3, -12.6)
+material_override = SubResource("StandardMaterial3D_o05f6")
+mesh = SubResource("BoxMesh_r2c28")
+
+[node name="CruzH" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=695374921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.3, -12.6)
+material_override = SubResource("StandardMaterial3D_o05f6")
+mesh = SubResource("BoxMesh_kjoj1")
+
+[node name="LuzFarmacia" type="OmniLight3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=741334739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, -11.8)
+light_color = Color(0.2, 1, 0.4, 1)
+light_energy = 2.0
+omni_range = 6.0
+
+[node name="LuzVentanita" type="OmniLight3D" parent="Pantalla/Mundo3D/Kiosco3D/Afuera" unique_id=304278521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -1.4)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 0.6
 omni_range = 2.2
 
-[node name="Cliente" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=92990533]
+[node name="Cliente" type="Node3D" parent="Pantalla/Mundo3D/Kiosco3D" unique_id=1500072927]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7)
+script = ExtResource("10_7fnr4")
 
-[node name="CuerpoCliente" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Cliente" unique_id=1750724279]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
-material_override = SubResource("StandardMaterial3D_njxng")
-mesh = SubResource("CapsuleMesh_xppna")
-
-[node name="Cabeza" type="MeshInstance3D" parent="Pantalla/Mundo3D/Kiosco3D/Cliente" unique_id=1153720325]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
-material_override = SubResource("StandardMaterial3D_njxng")
-mesh = SubResource("SphereMesh_jx27c")
-
-[node name="BarraArriba" type="PanelContainer" parent="." unique_id=313783115]
+[node name="BarraArriba" type="PanelContainer" parent="." unique_id=1466004852]
 layout_mode = 0
 anchor_right = 1.0
 offset_left = 16.0
 offset_top = 40.0
 offset_right = -16.0
 
-[node name="Datos" type="VBoxContainer" parent="BarraArriba" unique_id=195259846]
+[node name="Datos" type="VBoxContainer" parent="BarraArriba" unique_id=734382632]
 layout_mode = 2
 
-[node name="Hora" type="Label" parent="BarraArriba/Datos" unique_id=1219196353]
+[node name="Hora" type="Label" parent="BarraArriba/Datos" unique_id=192008649]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 38
 theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
 text = "NOCHE 1   00:00"
 
-[node name="Estado" type="Label" parent="BarraArriba/Datos" unique_id=1863807894]
+[node name="Estado" type="Label" parent="BarraArriba/Datos" unique_id=855415068]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Caja: $0"
 
-[node name="PanelAbajo" type="PanelContainer" parent="." unique_id=325933413]
+[node name="PanelAbajo" type="PanelContainer" parent="." unique_id=226951780]
 layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -1130,60 +1445,60 @@ offset_right = -16.0
 offset_bottom = -36.0
 grow_vertical = 0
 
-[node name="Contenido" type="VBoxContainer" parent="PanelAbajo" unique_id=2078222740]
+[node name="Contenido" type="VBoxContainer" parent="PanelAbajo" unique_id=1176900036]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Texto" type="Label" parent="PanelAbajo/Contenido" unique_id=1906018713]
+[node name="Texto" type="Label" parent="PanelAbajo/Contenido" unique_id=1900347207]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 autowrap_mode = 3
 
-[node name="Decisiones" type="HBoxContainer" parent="PanelAbajo/Contenido" unique_id=2124713180]
+[node name="Decisiones" type="HBoxContainer" parent="PanelAbajo/Contenido" unique_id=1780806073]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Atender" type="Button" parent="PanelAbajo/Contenido/Decisiones" unique_id=1024322236]
+[node name="Atender" type="Button" parent="PanelAbajo/Contenido/Decisiones" unique_id=342553463]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Atender"
 
-[node name="NoAbrir" type="Button" parent="PanelAbajo/Contenido/Decisiones" unique_id=1617657669]
+[node name="NoAbrir" type="Button" parent="PanelAbajo/Contenido/Decisiones" unique_id=1951095048]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "No abrir"
 
-[node name="Extras" type="HBoxContainer" parent="PanelAbajo/Contenido" unique_id=1223684500]
+[node name="Extras" type="HBoxContainer" parent="PanelAbajo/Contenido" unique_id=464601868]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="AbrirCuaderno" type="Button" parent="PanelAbajo/Contenido/Extras" unique_id=1146289975]
+[node name="AbrirCuaderno" type="Button" parent="PanelAbajo/Contenido/Extras" unique_id=49045367]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 84)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Cuaderno"
 
-[node name="Ventanita" type="Button" parent="PanelAbajo/Contenido/Extras" unique_id=889251454]
+[node name="Ventanita" type="Button" parent="PanelAbajo/Contenido/Extras" unique_id=35552153]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 84)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Subir reja"
 
-[node name="Cuaderno" type="ColorRect" parent="." unique_id=294946548]
+[node name="Cuaderno" type="ColorRect" parent="." unique_id=311527811]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0, 0, 0, 0.7)
 
-[node name="Hoja" type="PanelContainer" parent="Cuaderno" unique_id=1953196510]
+[node name="Hoja" type="PanelContainer" parent="Cuaderno" unique_id=643191492]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1191,20 +1506,20 @@ offset_left = 40.0
 offset_top = 160.0
 offset_right = -40.0
 offset_bottom = -160.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_vhhu6")
+theme_override_styles/panel = SubResource("StyleBoxFlat_l7kk6")
 
-[node name="Contenido" type="VBoxContainer" parent="Cuaderno/Hoja" unique_id=1060981876]
+[node name="Contenido" type="VBoxContainer" parent="Cuaderno/Hoja" unique_id=256258816]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Titulo" type="Label" parent="Cuaderno/Hoja/Contenido" unique_id=659957665]
+[node name="Titulo" type="Label" parent="Cuaderno/Hoja/Contenido" unique_id=1742279674]
 layout_mode = 2
 theme_override_font_sizes/font_size = 38
 theme_override_colors/font_color = Color(0.35, 0.08, 0.06, 1)
 text = "Cuaderno de la abuela"
 horizontal_alignment = 1
 
-[node name="Reglas" type="Label" parent="Cuaderno/Hoja/Contenido" unique_id=456081312]
+[node name="Reglas" type="Label" parent="Cuaderno/Hoja/Contenido" unique_id=2041281101]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 27
@@ -1220,21 +1535,21 @@ text = "Nene, si estás leyendo esto, el kiosco ahora es tuyo. Atendé siempre p
 La botellita de agua y la cinta roja te cuidan una vez cada una."
 autowrap_mode = 3
 
-[node name="CerrarCuaderno" type="Button" parent="Cuaderno/Hoja/Contenido" unique_id=251047497]
+[node name="CerrarCuaderno" type="Button" parent="Cuaderno/Hoja/Contenido" unique_id=1099209195]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Empezar turno"
 
-[node name="Fin" type="ColorRect" parent="." unique_id=600197757]
+[node name="Fin" type="ColorRect" parent="." unique_id=1806309934]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.02, 0, 0.01, 0.9)
 
-[node name="Contenido" type="VBoxContainer" parent="Fin" unique_id=644787871]
+[node name="Contenido" type="VBoxContainer" parent="Fin" unique_id=1409560553]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1243,14 +1558,14 @@ offset_right = -50.0
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="FinTexto" type="Label" parent="Fin/Contenido" unique_id=1933049578]
+[node name="FinTexto" type="Label" parent="Fin/Contenido" unique_id=2074770707]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="JugarOtraVez" type="Button" parent="Fin/Contenido" unique_id=852353251]
+[node name="JugarOtraVez" type="Button" parent="Fin/Contenido" unique_id=178369733]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 110)
 layout_mode = 2

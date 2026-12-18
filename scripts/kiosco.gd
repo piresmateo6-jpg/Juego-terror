@@ -34,8 +34,7 @@ var luz_tubo_base := 1.0
 var cartel_base := 1.0
 
 @onready var reja: Node3D = %Reja
-@onready var cliente: Node3D = %Cliente
-@onready var cliente_mat: StandardMaterial3D = %CuerpoCliente.material_override
+@onready var cliente: Personaje = %Cliente
 @onready var luz_tubo: OmniLight3D = %LuzTubo
 @onready var luz_cartel: OmniLight3D = %LuzCartel
 @onready var cartel: Label3D = %Cartel
@@ -118,24 +117,30 @@ func _actualizar_botones() -> void:
 func _llega_cliente() -> void:
 	var lista: Array = Clientes.CRIATURAS if randf() < chance_criatura else Clientes.HUMANOS
 	cliente_actual = lista.pick_random()
-	cliente_mat.albedo_color = cliente_actual["color"]
-	cliente.scale = Vector3.ONE * cliente_actual["altura"]
+	cliente.configurar(cliente_actual["aspecto"])
 	cliente.position = POS_ENTRA
 	cliente.visible = true
 	ocupado = true
 	_actualizar_botones()
-	var tw := create_tween().set_trans(Tween.TRANS_SINE)
-	tw.tween_property(cliente, "position", POS_VENTANITA, 2.0)
+	cliente.mirar_hacia(POS_VENTANITA - POS_ENTRA, 0.0)
+	cliente.caminar()
+	var tw := create_tween()
+	tw.tween_property(cliente, "position", POS_VENTANITA, 3.0)
 	await tw.finished
+	cliente.mirar_hacia(Vector3.BACK)
+	cliente.hablar()
 	ocupado = false
 	texto.text = "%s\n%s" % [cliente_actual["pista"], cliente_actual["pedido"]]
 	_actualizar_botones()
 
 
 func _se_va_cliente() -> void:
-	var tw := create_tween().set_trans(Tween.TRANS_SINE)
-	tw.tween_property(cliente, "position", POS_SALE, 1.8)
+	cliente.mirar_hacia(POS_SALE - POS_VENTANITA)
+	cliente.caminar()
+	var tw := create_tween()
+	tw.tween_property(cliente, "position", POS_SALE, 2.8)
 	await tw.finished
+	cliente.quedarse_quieto()
 	cliente.visible = false
 	cliente_actual = {}
 	espera = randf_range(espera_min, espera_max)
@@ -152,10 +157,13 @@ func _on_atender() -> void:
 	if cliente_actual["humano"]:
 		plata += cliente_actual["precio"]
 		texto.text = "Le cobrás. +$%d\n—Gracias, buenas noches." % cliente_actual["precio"]
+		cliente.hablar(1.2)
 		await get_tree().create_timer(1.2).timeout
 		await _se_va_cliente()
 	else:
 		texto.text = cliente_actual["si_atendes"]
+		cliente.hablar(1.0)
+		await get_tree().create_timer(1.0).timeout
 		await _suceso()
 		await _se_va_cliente()
 		if not _usar_proteccion():
@@ -221,6 +229,12 @@ func _usar_proteccion() -> bool:
 
 func _suceso() -> void:
 	Input.vibrate_handheld(400)
+	cliente.brillar_ojos(8.0)
+	if cliente_actual.get("aspecto", {}).get("tipo") == "lobizon":
+		# Se tira contra la ventanita.
+		var salto := create_tween()
+		salto.tween_property(cliente, "position:z", POS_VENTANITA.z + 0.45, 0.15)
+		salto.tween_property(cliente, "position:z", POS_VENTANITA.z, 0.5)
 	filtro.set_shader_parameter("interferencia", 1.0)
 	var tw := create_tween()
 	for i in 6:
@@ -231,6 +245,9 @@ func _suceso() -> void:
 	luz_cartel.visible = false
 	cartel.visible = false
 	await get_tree().create_timer(1.5).timeout
+	cliente.brillar_ojos(3.0)
+	if cliente_actual.get("aspecto", {}).get("tipo") == "dama":
+		cliente.visible = false  # Cuando vuelve la luz, ya no está.
 	luz_tubo.visible = true
 	luz_cartel.visible = true
 	cartel.visible = true
