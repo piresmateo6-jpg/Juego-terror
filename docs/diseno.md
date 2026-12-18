@@ -1,4 +1,4 @@
-# 777 — Documento de diseño (borrador)
+# 777: Turno de Noche — Documento de diseño (borrador)
 
 Juego de terror para celular (Android y iPhone) ambientado en un kiosco 24 horas de Buenos Aires, inspirado en las leyendas y creencias populares argentinas.
 
@@ -59,5 +59,5 @@ Las reglas exactas se ajustarán en las pruebas.
 ## Pendiente de definir
 
 - Logo y marca visual de "777".
-- Subtítulo para las tiendas (por ejemplo "777: Turno de Noche"), así no se confunde con juegos de casino.
+
 - Confirmar el motor.
