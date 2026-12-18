@@ -59,5 +59,4 @@ Las reglas exactas se ajustarán en las pruebas.
 ## Pendiente de definir
 
 - Logo y marca visual de "777".
-
 - Confirmar el motor.
