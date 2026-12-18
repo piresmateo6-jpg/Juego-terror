@@ -1,0 +1,8 @@
+# Archivos que genera Godot y no hace falta subir
+.godot/
+/android/
+*.apk
+*.aab
+*.ipa
+export_credentials.cfg
+.DS_Store
